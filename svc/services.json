@@ -1,0 +1,7 @@
+{
+  "id": "com.vtvgrid.tv.service",
+  "description": "VTV Grid service",
+  "services": [
+    { "name": "com.vtvgrid.tv.service" }
+  ]
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>VTV Grid</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="gridView">
+  <div id="header">VTV Grid<span id="hint">Mũi tên: chọn kênh &nbsp;|&nbsp; OK: xem &nbsp;|&nbsp; Phím số, CH+/CH-: chuyển kênh &nbsp;|&nbsp; Đỏ: cập nhật danh sách &nbsp;|&nbsp; Back: thoát</span><span id="stat"></span></div>
+  <div id="grid"><div id="gridInner"></div></div>
+  <div id="empty"><img src="logo.png" alt=""><div id="emptyTxt">Đang tải danh sách kênh...</div></div>
+</div>
+<div id="playerView" style="display:none">
+  <video id="video" autoplay></video>
+  <div id="osd"></div>
+  <div id="msg"></div>
+  <div id="ctl"><button id="bPrev">Kênh trước</button><button id="bList">Danh sách</button><button id="bNext">Kênh sau</button><button id="bPlayer">Trình phát: Gốc của TV</button><button id="bQual">Chất lượng: Tự động</button></div>
+</div>
+<div id="numOsd"></div>
+<script src="config.js"></script>
+<script src="channels.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

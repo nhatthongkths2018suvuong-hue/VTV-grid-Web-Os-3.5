@@ -1,0 +1,6 @@
+{
+  "name": "com.vtvgrid.tv.service",
+  "version": "1.0.0",
+  "description": "VTV Grid service: tai danh sach kenh, goi API, phat qua may chu phu",
+  "main": "service.js"
+}

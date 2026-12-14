@@ -1,0 +1,13 @@
+{
+  "id": "com.vtvgrid.tv",
+  "version": "1.0.2",
+  "vendor": "VTV Grid",
+  "type": "web",
+  "main": "index.html",
+  "title": "VTV Grid",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "bgColor": "#b91c0c",
+  "iconColor": "#b91c0c",
+  "disableBackHistoryAPISupport": false
+}

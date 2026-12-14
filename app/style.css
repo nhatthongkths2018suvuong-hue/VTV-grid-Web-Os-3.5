@@ -1,0 +1,42 @@
+/* 1rem = 1/192 chiều rộng màn hình (1920px -> 10px). app.js đặt font-size cho <html> */
+html,body{margin:0;padding:0;width:100%;height:100%;background:#000;color:#fff;font-family:sans-serif;overflow:hidden;font-size:10px}
+body{-webkit-user-select:none;user-select:none;cursor:default}
+
+/* Nền danh sách: xanh đen rất tối, hơi sáng ở giữa (giống bản Tizen) */
+#gridView{position:absolute;left:0;top:0;width:100%;height:100%;
+  background:#0a0d17;background:-webkit-radial-gradient(50% 30%,ellipse farthest-corner,#141a2b 0%,#0a0d17 60%,#05070d 100%);
+  background:radial-gradient(ellipse at 50% 30%,#141a2b 0%,#0a0d17 60%,#05070d 100%)}
+
+/* Thanh tiêu đề tối, viền dưới 3 màu đỏ - xanh lá - xanh dương như logo VTV */
+#header{position:relative;height:10rem;line-height:10rem;padding:0 6rem;font-size:5rem;font-weight:bold;white-space:nowrap;
+  background:-webkit-linear-gradient(top,#121829 0%,#0a0d17 100%);background:linear-gradient(180deg,#121829 0%,#0a0d17 100%);
+  text-shadow:0 .2rem .4rem rgba(0,0,0,.6)}
+#header:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:.6rem;
+  background:-webkit-linear-gradient(left,#e00000 0,#e00000 33.3%,#009000 33.3%,#009000 66.6%,#0a0aa0 66.6%,#0a0aa0 100%);
+  background:linear-gradient(90deg,#e00000 0,#e00000 33.3%,#009000 33.3%,#009000 66.6%,#0a0aa0 66.6%,#0a0aa0 100%)}
+#hint{font-size:2.2rem;font-weight:normal;color:#8d97b3;margin-left:3rem;text-shadow:none}
+#stat{position:absolute;right:6rem;top:0;font-size:2.4rem;font-weight:normal;color:#ffd400;text-shadow:none}
+
+#grid{position:absolute;left:0;top:10rem;width:100%;bottom:0;overflow:hidden}
+#gridInner{position:absolute;left:6rem;top:0;width:180rem;-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}
+
+/* Ô kênh: nền tối, viền neon (màu riêng từng ô do app.js đặt trực tiếp: Chromium 38 trên webOS 3.5 chưa có biến CSS).
+   Ô đang chọn: tô đặc bằng chính màu neon, chữ tối, viền trắng, sáng rực. */
+.cell{float:left;box-sizing:border-box;width:34rem;height:12rem;margin:1rem;border:.4rem solid #4a7bff;border-radius:1.8rem;
+  background:#0d111c;display:table;table-layout:fixed;text-align:center;color:#fff;cursor:pointer}
+.cell span{display:table-cell;vertical-align:middle;font-size:3.4rem;font-weight:bold;padding:0 1rem;word-wrap:break-word;overflow:hidden}
+.cell.sm span{font-size:2.6rem}
+
+#empty{position:absolute;left:0;top:10rem;width:100%;bottom:0;text-align:center;display:none}
+#empty img{display:block;margin:12rem auto 3rem;width:51rem;height:28.8rem;border-radius:2rem}
+#emptyTxt{font-size:3.2rem;color:#c8cfe3;line-height:1.5;padding:0 12rem}
+
+#playerView{position:absolute;left:0;top:0;width:100%;height:100%;background:#000}
+#video{position:absolute;left:0;top:0;width:100%;height:100%;background:#000}
+#osd{position:absolute;top:4.5rem;left:6rem;max-width:150rem;font-size:4.4rem;background:#0d111c;border-left:.8rem solid #2ee6ff;border-radius:.6rem;padding:1.2rem 3rem;display:none}
+#msg{position:absolute;bottom:6rem;left:0;width:100%;text-align:center;font-size:3.8rem;color:#ffd400;text-shadow:0 .2rem .4rem #000}
+#numOsd{position:absolute;top:4.5rem;right:6rem;font-size:6.6rem;font-weight:bold;color:#ffd400;background:#0d111c;border-right:.8rem solid #2ee6ff;border-radius:.6rem;padding:1.2rem 3.6rem;display:none;z-index:10}
+
+#ctl{position:absolute;bottom:13rem;left:0;width:100%;text-align:center;display:none}
+#ctl button{font-size:3.2rem;color:#fff;background:#0d111c;border:.4rem solid #3a4a78;border-radius:1.4rem;padding:1.6rem 2.2rem;margin:.6rem;white-space:nowrap;outline:none;cursor:pointer;font-family:inherit}
+#ctl button.sel{border-color:#fff;background:#2ee6ff;color:#05070d;box-shadow:0 0 1.8rem #2ee6ff}
