@@ -1,0 +1,38 @@
+name: Build ipk
+
+on:
+  push:
+    branches: ['**']      # chỉ chạy khi push nhánh (không chạy khi push tag, tránh lặp)
+  workflow_dispatch:
+
+permissions:
+  contents: write         # cần để tạo/xoá Release
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build ipk
+        run: python3 build_ipk.py
+
+      - name: Lấy số phiên bản
+        id: ver
+        run: echo "v=$(python3 -c "import json;print(json.load(open('app/appinfo.json'))['version'])")" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vtvgrid-ipk
+          path: out/*.ipk
+
+      # Chỉ giữ MỘT Release duy nhất (tag "latest"): xoá bản cũ rồi tạo lại bằng bản build mới nhất
+      - name: Đăng lên Releases (đè bản trước)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --cleanup-tag --yes || true
+          gh release create latest out/*.ipk \
+            --target "${{ github.sha }}" \
+            --title "VTV Grid ${{ steps.ver.outputs.v }} (bản mới nhất)" \
+            --notes "Build tự động từ commit ${{ github.sha }}. Cài: chép file .ipk vào /tmp của TV rồi chạy luna-send-pub ... appInstallService/dev/install"
